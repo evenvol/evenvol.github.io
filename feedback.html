@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EvenVol – Feedback</title>
+<style>
+:root{--bg:#111316;--card:#1a1d22;--line:#2a2e35;--text:#e8eaed;--muted:#9aa0a8;--accent:#5eead4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:56px 24px}
+.logo{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;color:var(--text);text-decoration:none}
+h1{font-size:34px;margin:32px 0 8px}
+.lead{color:var(--muted);margin:0 0 28px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 14px;color:var(--text);text-decoration:none}
+.card:hover{border-color:var(--accent)}
+.card b{display:block;font-size:20px;margin-bottom:4px}
+.card span{color:var(--muted)}
+.mail{margin-top:26px;color:var(--muted);font-size:15px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="./"><svg width="36" height="36" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#1a1d22"/><rect x="20" y="25" width="88" height="5" rx="2.5" fill="#fff" opacity=".85"/><g fill="#5eead4"><rect x="17" y="56" width="10" height="40" rx="5"/><rect x="34" y="43" width="10" height="70" rx="5"/><rect x="51" y="43" width="10" height="70" rx="5"/><rect x="68" y="43" width="10" height="70" rx="5"/><rect x="85" y="43" width="10" height="70" rx="5"/><rect x="102" y="56" width="10" height="40" rx="5"/></g></svg>EvenVol</a>
+  <h1>Help shape EvenVol</h1>
+  <p class="lead">Every suggestion is read. Pick one below and your email app opens with a short template.</p>
+
+  <a class="card" id="change" href="#"><b>Suggest a change</b><span>Something that could work better, a bug, or a feature you'd like.</span></a>
+  <a class="card" id="site" href="#"><b>Request a website</b><span>Tell us which site has loud ads or videos EvenVol should cover.</span></a>
+
+  <p class="mail">Prefer to write directly? <a href="mailto:evenvol.help@gmail.com">evenvol.help@gmail.com</a></p>
+</main>
+<script>
+const v = new URLSearchParams(location.search).get('v') || 'unknown';
+const mail = (subject, body) => 'mailto:evenvol.help@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+document.getElementById('change').href = mail('EvenVol suggestion',
+  'What would you like changed or added?\n\n\nWhich site were you on (if any)?\n\n\n---\nEvenVol version: ' + v);
+document.getElementById('site').href = mail('EvenVol website request',
+  'Website address:\n\n\nWhat happens there (loud ads, autoplay, hover videos...)?\n\n\n---\nEvenVol version: ' + v);
+</script>
+</body>
+</html>
